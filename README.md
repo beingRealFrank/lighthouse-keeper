@@ -15,3 +15,6 @@ node server.mjs                       # then point the Twilio number's voice web
 node test-client.mjs                  # local test without Twilio
 ```
 Measured locally with Haiku: first words about 0.7 to 1.1 s after the caller stops talking (about 3.5 s on the first turn, covered by the welcome greeting).
+
+## Tests
+`npm test` boots the server against a fake `claude` binary and checks the TwiML webhook and that the WebSocket streams text tokens and ends with `last: true` (no phone, no network).
