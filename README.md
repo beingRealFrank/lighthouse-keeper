@@ -1,5 +1,10 @@
 # Lighthouse Keeper: a phone-callable NPC (Twilio Voice AI Hackathon)
 
+> ## Call it
+> **Dial +1 906 401 2203** and talk to Old Marrow, keeper of a dark lighthouse. [Watch the demo video](https://youtu.be/JmzhI4pZAII).
+> Submission text: [SUBMISSION.md](SUBMISSION.md). The number answers through a fixed Cloudflare tunnel with a self-restarting watchdog.
+
+
 Call a number and talk to Old Marrow, the keeper of the Lanternpath lighthouse. He poses three riddles, gives hints, and reacts when you answer.
 Built on **Twilio ConversationRelay**: Twilio does the speech-to-text and text-to-speech and streams the caller's words to this
 server over a WebSocket; the server streams Marrow's reply back token by token so speech starts within about a second.
