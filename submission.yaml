@@ -1,0 +1,55 @@
+# Machine copy of the Devpost submission. SUBMISSION.md is rendered from this
+# file by `contest-submit render`; do not edit SUBMISSION.md by hand.
+schema: 1
+platform: devpost
+contest:
+  url: https://twilio.devpost.com/
+  # Rules, section 1: January 25, 2027, 5:00 pm Pacific Time.
+  deadline: "2027-01-25T17:00:00-08:00"
+project:
+  name: Lighthouse Keeper
+  tagline: "A game character you can phone: call a number and talk Old Marrow through three riddles."
+  thumbnail: thumbnail.png
+  about: submission/about.md
+  built_with:
+    - Twilio ConversationRelay
+    - Twilio Voice
+    - Node.js
+    - WebSocket (ws)
+    - Claude (Anthropic)
+    - Cloudflare Tunnel
+  links:
+    - https://github.com/beingRealFrank/lighthouse-keeper
+  video: https://youtu.be/JmzhI4pZAII
+  gallery:
+    - {image: screenshots/01-test-call.png, caption: "A test call"}
+    - {image: screenshots/02-how-it-works.png, caption: "How it works"}
+    - {image: screenshots/03-call-the-keeper.png, caption: "Call the keeper"}
+# The labels, kinds and attestation text below are best guesses until
+# `contest-submit survey` records the real form (step 3). GUESS: confirm.
+# Also to confirm: "New project created for this hackathon during the
+# submission period" (an eligibility statement from the old SUBMISSION.md).
+hackathon:
+  answers:
+    - label: "Which track are you submitting to?"   # GUESS
+      kind: choice
+      value: "Track 2: The Voice-First NPC"
+    - label: "Testing instructions for judges"       # GUESS
+      kind: text
+      value: >-
+        Call +1 906 401 2203 from any phone and say hello. No login or setup
+        needed. Try interrupting, ask for a hint twice, and answer "breath" to
+        the first riddle. The number is live through February 16, 2027.
+    - label: "Which AI tools did you use?"           # GUESS
+      kind: text
+      value: >-
+        Claude (Anthropic) is the live "brain" of the character during calls,
+        and Claude, used through Claude Code, was also used to write and test
+        the code and this submission text. ElevenLabs text-to-speech generated
+        the narration in the demo video. Twilio's ConversationRelay provides
+        the caller-facing speech recognition and voice.
+  owner_facts:                                       # GUESS
+    - {label: "Date of birth", field: date-of-birth}
+  attestations: []                                   # GUESS: survey fills this
+limits:
+  video_max_seconds: 180
