@@ -18,3 +18,5 @@ Measured locally with Haiku: first words about 0.7 to 1.1 s after the caller sto
 
 ## Tests
 `npm test` boots the server against a fake `claude` binary and checks the TwiML webhook and that the WebSocket streams text tokens and ends with `last: true` (no phone, no network).
+
+Interruption: when Twilio sends an `interrupt` message the server drops the rest of that reply and tells the model, on the next turn, what the caller actually heard (`utteranceUntilInterrupt`). Model turns are serialized per call so an interrupted turn finishes before the next user message goes in.

@@ -39,11 +39,17 @@ function startBrain() {
   return brain;
 }
 const clean = (t) => t.replace(/[*_`#]/g, '').replace(/\([^)]*\)/g, '');
-function say(brain, text, ws) {
+async function say(brain, text, ws) {
+  // one model turn at a time: an interrupted turn must finish (its output is dropped) before the next user message is sent
+  while (brain.turn) await brain.turn;
+  let release; brain.turn = new Promise((r) => (release = r));
+  const done = () => { brain.turn = null; release(); };
   return new Promise((resolve) => {
     let first = true; const t0 = Date.now();
-    brain.onText = (t) => { if (first) { console.log(`first words after ${Date.now() - t0} ms`); first = false; } ws.send(JSON.stringify({ type: 'text', token: clean(t), last: false })); };
-    brain.onDone = () => { ws.send(JSON.stringify({ type: 'text', token: '', last: true })); console.log(`reply done in ${Date.now() - t0} ms`); resolve(); };
+    brain.interrupted = false;
+    if (brain.heard) { text = `[You were cut off after saying only: "${brain.heard}"]\n${text}`; brain.heard = null; }
+    brain.onText = (t) => { if (brain.interrupted) return; if (first) { console.log(`first words after ${Date.now() - t0} ms`); first = false; } ws.send(JSON.stringify({ type: 'text', token: clean(t), last: false })); };
+    brain.onDone = () => { if (!brain.interrupted) ws.send(JSON.stringify({ type: 'text', token: '', last: true })); console.log(`reply done in ${Date.now() - t0} ms`); done(); resolve(); };
     brain.proc.stdin.write(JSON.stringify({ type: 'user', message: { role: 'user', content: [{ type: 'text', text }] } }) + '\n');
   });
 }
@@ -68,7 +74,7 @@ wss.on('connection', (ws) => {
     const msg = JSON.parse(raw.toString());
     if (msg.type === 'setup') { sid = msg.callSid || sid; brain = startBrain(); sessions.set(sid, brain); console.log('call', sid); }
     else if (msg.type === 'prompt' && brain) { console.log('caller:', msg.voicePrompt); await say(brain, msg.voicePrompt, ws); }
-    else if (msg.type === 'interrupt') console.log('interrupted at:', msg.utteranceUntilInterrupt);
+    else if (msg.type === 'interrupt' && brain) { brain.interrupted = true; brain.heard = (msg.utteranceUntilInterrupt || '').slice(0, 200); console.log('interrupted at:', brain.heard); }
     else if (msg.type === 'dtmf') console.log('dtmf', msg.digit);
   });
   ws.on('close', () => { brain?.proc.kill(); sessions.delete(sid); });

@@ -31,3 +31,19 @@ test('relay streams text tokens and ends with last:true', async () => {
     ws.close();
   } finally { p.kill(); }
 });
+
+test('interrupt stops further tokens and the next turn is told what was heard', async () => {
+  const p = await boot();
+  try {
+    const ws = new WebSocket(`ws://localhost:${PORT}/relay`); await new Promise((r) => ws.on('open', r));
+    ws.send(JSON.stringify({ type: 'setup', callSid: 'CAint' }));
+    ws.send(JSON.stringify({ type: 'prompt', voicePrompt: 'first', last: true }));
+    ws.send(JSON.stringify({ type: 'interrupt', utteranceUntilInterrupt: 'Ah, traveller' }));
+    await new Promise((r) => setTimeout(r, 600));
+    const got = []; const h = (m) => got.push(JSON.parse(m)); ws.on('message', h);
+    ws.send(JSON.stringify({ type: 'prompt', voicePrompt: 'second', last: true }));
+    await new Promise((r) => { const iv = setInterval(() => { if (got.some((x) => x.last)) { clearInterval(iv); r(); } }, 50); });
+    assert.match(got.map((x) => x.token).join(''), /cut off after saying only: "Ah, traveller"/);
+    ws.close();
+  } finally { p.kill(); }
+});
