@@ -72,7 +72,9 @@ wss.on('connection', (ws) => {
   let sid = 'local', brain = null;
   ws.on('message', async (raw) => {
     const msg = JSON.parse(raw.toString());
-    if (msg.type === 'setup') { sid = msg.callSid || sid; brain = startBrain(); sessions.set(sid, brain); console.log('call', sid); }
+    if (msg.type === 'setup') { sid = msg.callSid || sid; brain = startBrain(); sessions.set(sid, brain); console.log('call', sid);
+      // warm the model while the welcome greeting plays, so the caller's first turn is fast (output discarded)
+      say(brain, '[The call has just connected. Reply with the single word: ready]', { send() {} }).catch(() => {}); }
     else if (msg.type === 'prompt' && brain) { console.log('caller:', msg.voicePrompt); await say(brain, msg.voicePrompt, ws); }
     else if (msg.type === 'interrupt' && brain) { brain.interrupted = true; brain.heard = (msg.utteranceUntilInterrupt || '').slice(0, 200); console.log('interrupted at:', brain.heard); }
     else if (msg.type === 'dtmf') console.log('dtmf', msg.digit);
