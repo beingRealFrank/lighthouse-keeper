@@ -27,6 +27,8 @@ project:
     - {image: screenshots/03-call-the-keeper.png, caption: "Call the keeper"}
 # The labels, kinds and attestation text below are best guesses until
 # `contest-submit survey` records the real form (step 3). GUESS: confirm.
+# Also to confirm: "New project created for this hackathon during the
+# submission period" (an eligibility statement from the old SUBMISSION.md).
 hackathon:
   answers:
     - label: "Which track are you submitting to?"   # GUESS
