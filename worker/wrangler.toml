@@ -1,0 +1,15 @@
+name = "lighthouse-keeper"
+main = "src/index.js"
+compatibility_date = "2026-05-01"
+
+[vars]
+NPC_MODEL = "claude-haiku-4-5"
+BUDGET_USD = "9"          # stop calling Anthropic after this much estimated spend (hard cap on the key is $10)
+
+[[durable_objects.bindings]]
+name = "BUDGET"
+class_name = "Budget"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["Budget"]
