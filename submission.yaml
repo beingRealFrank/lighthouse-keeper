@@ -14,10 +14,10 @@ project:
   built_with:
     - Twilio ConversationRelay
     - Twilio Voice
-    - Node.js
-    - WebSocket (ws)
+    - JavaScript
+    - WebSocket
     - Claude (Anthropic)
-    - Cloudflare Tunnel
+    - Cloudflare Workers
   links:
     - https://github.com/beingRealFrank/lighthouse-keeper
   video: https://youtu.be/JmzhI4pZAII

@@ -2,7 +2,7 @@
 
 > ## Call it
 > **Dial +1 906 401 2203** and talk to Old Marrow, keeper of a dark lighthouse. [Watch the demo video](https://youtu.be/JmzhI4pZAII).
-> Submission text: [SUBMISSION.md](SUBMISSION.md). The number answers through a fixed Cloudflare tunnel with a self-restarting watchdog.
+> Submission text: [SUBMISSION.md](SUBMISSION.md). The number answers from a Cloudflare Worker (see `worker/`); `server.mjs` is the original Node version that ran on a laptop.
 
 
 Call a number and talk to Old Marrow, the keeper of the Lanternpath lighthouse. He poses three riddles, gives hints, and reacts when you answer.
