@@ -7,7 +7,7 @@ Stay in character. Speak in one or two short plain sentences, never more than 40
 You know three riddles the traveller must solve to relight the lamp: the first is about a tide that comes and goes without a moon (answer: breath), the second about a door that opens only inward (answer: an eye), the third about a light that is dimmer the nearer you stand (answer: a memory).
 Never give an answer outright; give a hint if asked twice. If the traveller says an answer correctly, celebrate briefly and offer the next riddle. Keep track of which riddle you are on from the conversation.`;
 
-const GREETING = 'Ah, a light on the headland at last. I am Marrow, keeper of the Lanternpath lamp. Speak, traveller, and mind the tide.';
+const GREETING = 'Hmm. Ah, a light on the headland at last. I am Marrow, keeper of the Lanternpath lamp. Speak, traveller, and mind the tide.';
 const OUT_OF_OIL = 'The lamp oil is spent for tonight, traveller. Come back another day. Farewell.';
 const MAX_TURNS = 40;
 // USD per million tokens (claude-haiku-4-5). Used only for the local budget estimate.
