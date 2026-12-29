@@ -13,3 +13,7 @@ class_name = "Budget"
 [[migrations]]
 tag = "v1"
 new_sqlite_classes = ["Budget"]
+
+[[routes]]
+pattern = "keeper2.tagwrightpdf.com"
+custom_domain = true
